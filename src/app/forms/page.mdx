@@ -1,0 +1,60 @@
+import { Grid, Box, Typography, Card, CardContent, TextField, Button, Alert } from '@mui/material';
+import { FormValidationSummary } from '../components/forms';
+import { MultiStepFormDemo, ValidationExamples } from '../components/demos';
+
+# Forms & Validation
+
+This page showcases advanced form components including multi-step forms, field validation, and form management utilities.
+
+## Multi-Step Form Example
+
+<MultiStepFormDemo />
+
+<ValidationExamples />
+
+## Form Validation Summary
+
+<FormValidationSummary
+  errors={{
+    email: 'Invalid email format',
+    password: 'Password too weak',
+    age: 'Must be at least 18 years old'
+  }}
+  warnings={{
+    phone: 'Phone number format may be incorrect',
+    bio: 'Consider adding more details'
+  }}
+/>
+
+## Form Features
+
+### Multi-Step Forms
+- **Progress Tracking**: Visual progress indicators and step navigation
+- **Validation**: Per-step validation with error handling
+- **Navigation**: Forward/backward navigation with data persistence
+- **Optional Steps**: Mark steps as optional with skip functionality
+- **Responsive**: Adapts to different screen sizes
+
+### Field Validation
+- **Real-time Validation**: Validate as users type or on blur
+- **Multiple Rules**: Required, length, pattern, email, number validation
+- **Custom Validation**: Custom validation functions for complex rules
+- **Visual Feedback**: Icons and colors to indicate validation status
+- **Error Messages**: Clear, helpful error messages
+
+### Advanced Features
+- **Password Visibility**: Toggle password visibility
+- **Input Formatting**: Automatic formatting for phone numbers, currency
+- **Accessibility**: ARIA labels and keyboard navigation
+- **Theming**: Consistent with Material-UI theme system
+- **Performance**: Optimized validation with debouncing
+
+## Best Practices
+
+1. **Progressive Disclosure**: Break complex forms into logical steps
+2. **Clear Labels**: Use descriptive labels and helper text
+3. **Immediate Feedback**: Validate fields as users interact with them
+4. **Error Prevention**: Use input constraints and formatting
+5. **Accessibility**: Ensure forms work with screen readers and keyboard navigation
+
+All form components are built with TypeScript for type safety and include comprehensive error handling and loading states.

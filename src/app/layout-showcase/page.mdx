@@ -1,0 +1,363 @@
+import { Box, Typography, Card, CardContent, Button, Chip, Avatar } from '@mui/material';
+import { Accordion, FAQAccordion, Timeline } from '../components/layout';
+import { ExpandMore, Help, Code, Palette, Security, Speed, CheckCircle, Error, Warning, Schedule } from '@mui/icons-material';
+
+# Layout Components
+
+This page showcases advanced layout components including accordions, timelines, and collapsible content for organizing information effectively.
+
+## Accordion Components
+
+### Basic Accordion
+
+<Accordion
+  items={[
+    {
+      id: 'getting-started',
+      title: 'Getting Started',
+      content: (
+        <Typography variant="body1">
+          Welcome to our platform! This section covers the basics of getting started,
+          including account setup, initial configuration, and your first steps.
+        </Typography>
+      ),
+      icon: <Help />,
+      defaultExpanded: true
+    },
+    {
+      id: 'features',
+      title: 'Key Features',
+      subtitle: 'Explore what we offer',
+      content: (
+        <Box>
+          <Typography variant="body1" gutterBottom>
+            Our platform offers a comprehensive set of features designed to streamline your workflow:
+          </Typography>
+          <ul>
+            <li>Real-time collaboration tools</li>
+            <li>Advanced analytics and reporting</li>
+            <li>Customizable dashboards</li>
+            <li>API integrations</li>
+            <li>Mobile-responsive design</li>
+          </ul>
+        </Box>
+      ),
+      icon: <Palette />,
+      badge: 5
+    },
+    {
+      id: 'security',
+      title: 'Security & Privacy',
+      content: (
+        <Typography variant="body1">
+          We take security seriously. All data is encrypted in transit and at rest,
+          with regular security audits and compliance with industry standards.
+        </Typography>
+      ),
+      icon: <Security />,
+      status: 'success'
+    },
+    {
+      id: 'performance',
+      title: 'Performance Optimization',
+      content: (
+        <Typography variant="body1">
+          Our platform is optimized for speed and reliability, with 99.9% uptime
+          and global CDN distribution for fast loading times worldwide.
+        </Typography>
+      ),
+      icon: <Speed />,
+      status: 'info',
+      actions: (
+        <Button size="small" variant="outlined">
+          Learn More
+        </Button>
+      )
+    }
+  ]}
+  multiple
+  variant="elevation"
+  showIcons
+  showBadges
+/>
+
+### Outlined Accordion with Status
+
+<Box sx={{ mb: 4 }}>
+  <Accordion
+    items={[
+      {
+        id: 'task1',
+        title: 'Database Migration',
+        subtitle: 'Completed successfully',
+        content: (
+          <Typography variant="body1">
+            The database migration has been completed successfully. All data has been
+            transferred to the new system with zero downtime.
+          </Typography>
+        ),
+        status: 'success',
+        badge: 'Done'
+      },
+      {
+        id: 'task2',
+        title: 'API Integration',
+        subtitle: 'In progress',
+        content: (
+          <Typography variant="body1">
+            Currently working on integrating the new payment API. Expected completion
+            by end of week.
+          </Typography>
+        ),
+        status: 'warning',
+        badge: '75%'
+      },
+      {
+        id: 'task3',
+        title: 'Security Audit',
+        subtitle: 'Requires attention',
+        content: (
+          <Typography variant="body1">
+            Security audit has identified several issues that need immediate attention.
+            Please review the detailed report.
+          </Typography>
+        ),
+        status: 'error',
+        badge: 3
+      }
+    ]}
+    variant="outlined"
+    size="large"
+  />
+</Box>
+
+## Timeline Component
+
+### Project Timeline
+
+<Timeline
+  events={[
+    {
+      id: 'project-start',
+      title: 'Project Kickoff',
+      description: 'Initial planning and team assembly',
+      timestamp: new Date('2024-01-15T09:00:00'),
+      status: 'completed',
+      user: { name: 'John Smith' },
+      tags: ['planning', 'kickoff'],
+      content: (
+        <Box>
+          <Typography variant="body2" gutterBottom>
+            Project officially started with full team onboarding and initial requirements gathering.
+          </Typography>
+          <Button size="small" variant="outlined">View Details</Button>
+        </Box>
+      )
+    },
+    {
+      id: 'design-phase',
+      title: 'Design Phase Complete',
+      description: 'UI/UX designs approved and finalized',
+      timestamp: new Date('2024-02-01T14:30:00'),
+      status: 'completed',
+      user: { name: 'Sarah Johnson' },
+      tags: ['design', 'ui/ux'],
+      content: (
+        <Typography variant="body2">
+          All design mockups have been reviewed and approved by stakeholders.
+          Ready to proceed with development phase.
+        </Typography>
+      )
+    },
+    {
+      id: 'development',
+      title: 'Development in Progress',
+      description: 'Core features being implemented',
+      timestamp: new Date('2024-02-15T10:00:00'),
+      status: 'active',
+      user: { name: 'Mike Chen' },
+      tags: ['development', 'frontend', 'backend'],
+      content: (
+        <Box>
+          <Typography variant="body2" gutterBottom>
+            Development team is actively working on core features. Progress is on track.
+          </Typography>
+          <Box sx={{ mt: 1 }}>
+            <Chip label="Frontend: 80%" size="small" color="primary" sx={{ mr: 1 }} />
+            <Chip label="Backend: 65%" size="small" color="secondary" />
+          </Box>
+        </Box>
+      )
+    },
+    {
+      id: 'testing',
+      title: 'Testing Phase',
+      description: 'Quality assurance and bug fixes',
+      timestamp: new Date('2024-03-01T09:00:00'),
+      status: 'pending',
+      user: { name: 'Lisa Wong' },
+      tags: ['testing', 'qa']
+    },
+    {
+      id: 'deployment',
+      title: 'Production Deployment',
+      description: 'Launch to production environment',
+      timestamp: new Date('2024-03-15T16:00:00'),
+      status: 'pending',
+      tags: ['deployment', 'production']
+    }
+  ]}
+  variant="outlined"
+  position="right"
+  showTime
+/>
+
+### System Events Timeline
+
+<Box sx={{ mb: 4 }}>
+  <Timeline
+    events={[
+      {
+        id: 'system-start',
+        title: 'System Started',
+        timestamp: new Date('2024-01-20T08:00:00'),
+        status: 'completed',
+        icon: <CheckCircle />
+      },
+      {
+        id: 'backup-warning',
+        title: 'Backup Warning',
+        description: 'Backup process took longer than expected',
+        timestamp: new Date('2024-01-20T12:30:00'),
+        status: 'warning',
+        icon: <Warning />
+      },
+      {
+        id: 'maintenance',
+        title: 'Scheduled Maintenance',
+        description: 'System maintenance window',
+        timestamp: new Date('2024-01-20T18:00:00'),
+        status: 'info',
+        icon: <Schedule />
+      },
+      {
+        id: 'error-resolved',
+        title: 'Critical Error Resolved',
+        description: 'Database connection issue fixed',
+        timestamp: new Date('2024-01-20T20:15:00'),
+        status: 'error',
+        icon: <Error />
+      }
+    ]}
+    variant="default"
+    position="alternate"
+    dense
+    reverse
+  />
+</Box>
+
+### Alternating Timeline
+
+<Timeline
+  events={[
+    {
+      id: 'milestone1',
+      title: 'Q1 Milestone',
+      description: 'First quarter objectives completed',
+      timestamp: new Date('2024-03-31'),
+      status: 'completed',
+      color: '#4caf50'
+    },
+    {
+      id: 'milestone2',
+      title: 'Q2 Planning',
+      description: 'Strategic planning for second quarter',
+      timestamp: new Date('2024-04-15'),
+      status: 'active',
+      color: '#2196f3'
+    },
+    {
+      id: 'milestone3',
+      title: 'Mid-Year Review',
+      description: 'Comprehensive performance review',
+      timestamp: new Date('2024-06-30'),
+      status: 'pending',
+      color: '#ff9800'
+    }
+  ]}
+  variant="default"
+  position="alternate"
+  showConnectors
+/>
+
+## FAQ Accordion
+
+<FAQAccordion
+  items={[
+    {
+      question: 'How do I get started with the platform?',
+      answer: (
+        <Box>
+          <Typography variant="body1" gutterBottom>
+            Getting started is easy! Follow these simple steps:
+          </Typography>
+          <ol>
+            <li>Create your account using the sign-up form</li>
+            <li>Verify your email address</li>
+            <li>Complete your profile setup</li>
+            <li>Explore the dashboard and available features</li>
+          </ol>
+          <Typography variant="body2" sx={{ mt: 2 }}>
+            If you need help, our support team is available 24/7.
+          </Typography>
+        </Box>
+      ),
+      category: 'Getting Started'
+    },
+    {
+      question: 'What payment methods do you accept?',
+      answer: 'We accept all major credit cards (Visa, MasterCard, American Express), PayPal, and bank transfers for enterprise customers.',
+      category: 'Billing'
+    },
+    {
+      question: 'Is my data secure?',
+      answer: 'Yes, we use industry-standard encryption and security measures to protect your data. All data is encrypted in transit and at rest.',
+      category: 'Security'
+    },
+    {
+      question: 'Can I integrate with other tools?',
+      answer: 'Absolutely! We offer REST APIs and webhooks for custom integrations, plus pre-built integrations with popular tools like Slack, Zapier, and more.',
+      category: 'Integrations'
+    }
+  ]}
+  searchable
+  categorized
+/>
+
+## Layout Features
+
+### Accordion Components
+- **Multiple Variants**: Elevation and outlined styles
+- **Status Indicators**: Visual status with colors and icons
+- **Badges**: Show counts or status labels
+- **Actions**: Add custom action buttons
+- **Multiple Expansion**: Allow multiple panels to be open
+- **Responsive**: Adapts to different screen sizes
+
+### Timeline Components
+- **Multiple Layouts**: Left, right, and alternating positions
+- **Status Icons**: Visual indicators for different event types
+- **User Attribution**: Show who performed each action
+- **Rich Content**: Support for complex content in timeline items
+- **Timestamps**: Flexible timestamp formatting
+- **Filtering**: Filter events by status or type
+
+### Best Practices
+
+1. **Information Hierarchy**: Use accordions to organize related content
+2. **Progressive Disclosure**: Show summary first, details on demand
+3. **Visual Consistency**: Maintain consistent styling across components
+4. **Accessibility**: Ensure keyboard navigation and screen reader support
+5. **Performance**: Lazy load content for better performance
+
+All layout components are optimized for accessibility and include proper ARIA labels and keyboard navigation support.

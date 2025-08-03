@@ -1,0 +1,143 @@
+import { Box, Typography, Card, CardContent, Alert, Chip } from '@mui/material';
+import { AdvancedDataGrid } from '../components/datagrid';
+import { AdvancedDataTable } from '../components/search';
+
+# Data Grid Showcase
+
+This page demonstrates advanced data grid and table components with comprehensive features for data management and visualization.
+
+## Advanced Data Grid
+
+Our advanced data grid component provides enterprise-level functionality with Material-UI integration:
+
+### Key Features
+
+<Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mb: 3 }}>
+  <Chip label="Sorting & Filtering" color="primary" variant="outlined" />
+  <Chip label="Pagination" color="primary" variant="outlined" />
+  <Chip label="Row Selection" color="primary" variant="outlined" />
+  <Chip label="Custom Renderers" color="primary" variant="outlined" />
+  <Chip label="Actions Menu" color="primary" variant="outlined" />
+  <Chip label="Quick Search" color="primary" variant="outlined" />
+  <Chip label="Export Tools" color="primary" variant="outlined" />
+  <Chip label="Responsive Design" color="primary" variant="outlined" />
+</Box>
+
+<Alert severity="info" sx={{ mb: 3 }}>
+  This data grid includes 100 sample employee records with realistic data including performance ratings,
+  completion rates, and interactive actions. Try sorting, filtering, and using the toolbar features.
+</Alert>
+
+<AdvancedDataGrid />
+
+## Advanced Data Table
+
+Alternative table implementation with custom filtering and search capabilities:
+
+<Box sx={{ mt: 4 }}>
+  <AdvancedDataTable
+    data={[
+      {
+        id: 1,
+        product: 'Premium Dashboard',
+        revenue: 125000,
+        growth: 15.2,
+        status: 'Active',
+        lastUpdated: '2024-01-15',
+        category: 'Software'
+      },
+      {
+        id: 2,
+        product: 'Analytics Suite',
+        revenue: 89000,
+        growth: 8.7,
+        status: 'Active',
+        lastUpdated: '2024-01-14',
+        category: 'Analytics'
+      },
+      {
+        id: 3,
+        product: 'Mobile App',
+        revenue: 67000,
+        growth: -2.1,
+        status: 'Under Review',
+        lastUpdated: '2024-01-13',
+        category: 'Mobile'
+      },
+      {
+        id: 4,
+        product: 'API Gateway',
+        revenue: 156000,
+        growth: 22.5,
+        status: 'Active',
+        lastUpdated: '2024-01-12',
+        category: 'Infrastructure'
+      },
+      {
+        id: 5,
+        product: 'Security Module',
+        revenue: 98000,
+        growth: 12.8,
+        status: 'Active',
+        lastUpdated: '2024-01-11',
+        category: 'Security'
+      }
+    ]}
+    columns={[
+      { id: 'product', label: 'Product', type: 'text', sortable: true, filterable: true },
+      { id: 'revenue', label: 'Revenue', type: 'currency', sortable: true, filterable: true },
+      { id: 'growth', label: 'Growth', type: 'percentage', sortable: true },
+      { id: 'status', label: 'Status', type: 'chip', sortable: true, filterable: true },
+      { id: 'lastUpdated', label: 'Last Updated', type: 'date', sortable: true },
+      { id: 'category', label: 'Category', type: 'text', sortable: true, filterable: true }
+    ]}
+    title="Product Performance"
+    searchable
+    exportable
+    dense
+  />
+</Box>
+
+## Data Grid Features
+
+### Core Functionality
+- **Sorting**: Click column headers to sort data ascending/descending
+- **Filtering**: Use the toolbar filter button or column-specific filters
+- **Pagination**: Navigate through large datasets with customizable page sizes
+- **Selection**: Select single or multiple rows with checkboxes
+- **Search**: Quick search across all columns using the toolbar
+
+### Advanced Features
+- **Custom Cell Renderers**: Rich content including avatars, chips, progress bars, and ratings
+- **Action Menus**: Row-specific actions like view, edit, and delete
+- **Performance Indicators**: Visual trends and completion rates
+- **Responsive Design**: Adapts to different screen sizes
+- **Export Capabilities**: Export filtered data to various formats
+
+### Data Types Supported
+- **Text**: Standard text fields with search and filtering
+- **Numbers**: Numeric data with proper sorting and formatting
+- **Currency**: Automatic currency formatting with locale support
+- **Percentages**: Progress indicators and percentage displays
+- **Dates**: Date formatting and date-based filtering
+- **Status**: Color-coded status chips and indicators
+- **Ratings**: Star ratings and performance metrics
+- **Progress**: Linear progress bars with color coding
+
+### Customization Options
+- **Density**: Comfortable, standard, or compact row spacing
+- **Themes**: Automatic Material-UI theme integration
+- **Column Widths**: Flexible and fixed column sizing
+- **Row Heights**: Automatic or custom row heights
+- **Loading States**: Built-in loading indicators
+- **Error Handling**: Graceful error states and recovery
+
+## Best Practices
+
+1. **Performance**: Use pagination for large datasets (>1000 rows)
+2. **User Experience**: Provide clear visual feedback for actions
+3. **Accessibility**: Ensure keyboard navigation and screen reader support
+4. **Mobile**: Consider responsive design for mobile users
+5. **Data Integrity**: Implement proper validation and error handling
+
+All data grid components are optimized for performance and include comprehensive accessibility features.

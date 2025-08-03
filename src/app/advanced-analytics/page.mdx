@@ -1,0 +1,102 @@
+import { Grid, Box, Typography } from '@mui/material';
+import { InteractiveAreaChart, InteractivePieChart, MultiMetricDashboard } from '../components/charts';
+import { AdvancedDataTable } from '../components/search';
+import { ResponsiveContainer, ErrorBoundary } from '../components/ui';
+
+# Advanced Analytics
+
+Welcome to the enhanced analytics dashboard featuring interactive charts, advanced filtering, and real-time data visualization.
+
+## Performance Overview
+
+<ErrorBoundary level="widget">
+  <MultiMetricDashboard 
+    title="Business Performance Analytics"
+    height={450}
+  />
+</ErrorBoundary>
+
+## Revenue & User Analytics
+
+<Grid container spacing={3} sx={{ mt: 2 }}>
+  <Grid item xs={12} lg={8}>
+    <ErrorBoundary level="widget">
+      <InteractiveAreaChart 
+        title="Revenue & User Growth"
+        height={400}
+        showBrush={true}
+        showLegend={true}
+      />
+    </ErrorBoundary>
+  </Grid>
+  <Grid item xs={12} lg={4}>
+    <ErrorBoundary level="widget">
+      <InteractivePieChart 
+        title="Traffic Sources Analysis"
+        height={400}
+        showLegend={true}
+      />
+    </ErrorBoundary>
+  </Grid>
+</Grid>
+
+## Data Analysis
+
+<Box sx={{ mt: 4 }}>
+  <Typography variant="h5" gutterBottom>
+    Interactive Data Table
+  </Typography>
+  <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+    Advanced filtering, sorting, and search capabilities with real-time data updates.
+  </Typography>
+  
+  <ErrorBoundary level="component">
+    <AdvancedDataTable
+      title="Sales Performance Data"
+      columns={[
+        { id: 'product', label: 'Product', type: 'text', sortable: true, filterable: true },
+        { id: 'revenue', label: 'Revenue', type: 'currency', sortable: true, filterable: true },
+        { id: 'growth', label: 'Growth', type: 'percentage', sortable: true },
+        { id: 'status', label: 'Status', type: 'chip', sortable: true, filterable: true },
+        { id: 'lastUpdated', label: 'Last Updated', type: 'date', sortable: true },
+        { id: 'actions', label: 'Actions', type: 'action' }
+      ]}
+      data={[
+        { id: '1', product: 'Product A', revenue: 125000, growth: 12.5, status: 'Active', lastUpdated: '2024-01-15' },
+        { id: '2', product: 'Product B', revenue: 98000, growth: -2.1, status: 'Review', lastUpdated: '2024-01-14' },
+        { id: '3', product: 'Product C', revenue: 156000, growth: 8.7, status: 'Active', lastUpdated: '2024-01-13' },
+        { id: '4', product: 'Product D', revenue: 87000, growth: 15.2, status: 'Active', lastUpdated: '2024-01-12' },
+        { id: '5', product: 'Product E', revenue: 67000, growth: -5.8, status: 'Inactive', lastUpdated: '2024-01-11' }
+      ]}
+      searchable={true}
+      filterable={true}
+      selectable={true}
+      exportable={true}
+      pageSize={10}
+    />
+  </ErrorBoundary>
+</Box>
+
+## Key Features
+
+This advanced analytics page demonstrates:
+
+- **Interactive Charts**: Hover, zoom, filter, and drill-down capabilities
+- **Real-time Updates**: Live data simulation with performance monitoring
+- **Advanced Filtering**: Multi-faceted search and filter options
+- **Responsive Design**: Optimized for all screen sizes
+- **Error Handling**: Graceful error boundaries and recovery
+- **Performance Optimization**: Efficient rendering and data management
+
+<Box sx={{ mt: 4, p: 3, backgroundColor: 'background.paper', borderRadius: 2 }}>
+  <Typography variant="h6" gutterBottom>
+    💡 Pro Tips
+  </Typography>
+  <Typography variant="body2" component="div">
+    • Use the time range selector in charts to focus on specific periods<br/>
+    • Click on pie chart segments to drill down into detailed data<br/>
+    • Try the advanced search with filters for precise data exploration<br/>
+    • Export data tables in multiple formats for further analysis<br/>
+    • All components are responsive and work seamlessly on mobile devices
+  </Typography>
+</Box>

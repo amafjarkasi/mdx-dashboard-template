@@ -1,0 +1,21 @@
+import { KeyMetrics } from './components/KeyMetrics';
+import { RecentActivity } from './components/RecentActivity';
+import { SalesChart } from './components/SalesChart';
+import { Tasks } from './components/Tasks';
+import { Grid } from '@mui/material';
+
+# Dashboard
+
+<KeyMetrics />
+
+<Grid container spacing={3} sx={{ mt: 2 }}>
+  <Grid item xs={12} md={8}>
+    <SalesChart />
+  </Grid>
+  <Grid item xs={12} md={4}>
+    <RecentActivity />
+  </Grid>
+  <Grid item xs={12} md={12}>
+    <Tasks />
+  </Grid>
+</Grid>

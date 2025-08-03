@@ -1,0 +1,329 @@
+import { Box, Typography, Card, CardContent, Button, Alert } from '@mui/material';
+import { Breadcrumbs, TabsComponent, Steps } from '../components/navigation';
+import { Home, Dashboard, Analytics, Settings, Person, Payment, Security, Notifications, CheckCircle, Schedule, Error } from '@mui/icons-material';
+
+# Navigation Components
+
+This page demonstrates advanced navigation components including breadcrumbs, tabs, and step indicators for creating intuitive user interfaces.
+
+## Breadcrumbs
+
+### Default Breadcrumbs
+
+<Box sx={{ mb: 3 }}>
+  <Breadcrumbs
+    items={[
+      { label: 'Dashboard', href: '/' },
+      { label: 'Analytics', href: '/analytics' },
+      { label: 'Reports', href: '/analytics/reports' },
+      { label: 'Monthly Report', active: true }
+    ]}
+  />
+</Box>
+
+### Breadcrumbs with Icons
+
+<Box sx={{ mb: 3 }}>
+  <Breadcrumbs
+    items={[
+      { label: 'Dashboard', href: '/', icon: <Dashboard /> },
+      { label: 'Analytics', href: '/analytics', icon: <Analytics /> },
+      { label: 'Settings', href: '/settings', icon: <Settings /> },
+      { label: 'User Profile', active: true, icon: <Person /> }
+    ]}
+    showHome={false}
+  />
+</Box>
+
+### Contained Breadcrumbs
+
+<Box sx={{ mb: 3 }}>
+  <Breadcrumbs
+    items={[
+      { label: 'Home', href: '/' },
+      { label: 'Products', href: '/products' },
+      { label: 'Electronics', href: '/products/electronics' },
+      { label: 'Smartphones', active: true }
+    ]}
+    variant="contained"
+    color="primary"
+  />
+</Box>
+
+### Outlined Breadcrumbs
+
+<Box sx={{ mb: 4 }}>
+  <Breadcrumbs
+    items={[
+      { label: 'Documentation', href: '/docs' },
+      { label: 'Components', href: '/docs/components' },
+      { label: 'Navigation', active: true }
+    ]}
+    variant="outlined"
+    size="large"
+  />
+</Box>
+
+## Tabs Component
+
+### Basic Tabs
+
+<TabsComponent
+  tabs={[
+    {
+      id: 'overview',
+      label: 'Overview',
+      content: (
+        <Card>
+          <CardContent>
+            <Typography variant="h6" gutterBottom>Overview Content</Typography>
+            <Typography variant="body1">
+              This is the overview tab content. It provides a general summary of the dashboard
+              with key metrics and important information at a glance.
+            </Typography>
+          </CardContent>
+        </Card>
+      )
+    },
+    {
+      id: 'analytics',
+      label: 'Analytics',
+      icon: <Analytics />,
+      content: (
+        <Card>
+          <CardContent>
+            <Typography variant="h6" gutterBottom>Analytics Content</Typography>
+            <Typography variant="body1">
+              Detailed analytics and reporting data would be displayed here, including
+              charts, graphs, and statistical information.
+            </Typography>
+          </CardContent>
+        </Card>
+      )
+    },
+    {
+      id: 'settings',
+      label: 'Settings',
+      icon: <Settings />,
+      badge: 3,
+      content: (
+        <Card>
+          <CardContent>
+            <Typography variant="h6" gutterBottom>Settings Content</Typography>
+            <Typography variant="body1">
+              Configuration options and preferences would be available in this tab,
+              allowing users to customize their experience.
+            </Typography>
+          </CardContent>
+        </Card>
+      )
+    },
+    {
+      id: 'disabled',
+      label: 'Disabled Tab',
+      disabled: true,
+      content: <div>This content won't be shown</div>
+    }
+  ]}
+  variant="standard"
+  showContent
+/>
+
+### Scrollable Tabs with Badges
+
+<Box sx={{ mb: 4 }}>
+  <TabsComponent
+    tabs={[
+      { id: 'tab1', label: 'Dashboard', icon: <Dashboard />, badge: 5 },
+      { id: 'tab2', label: 'Analytics', icon: <Analytics />, badge: 12 },
+      { id: 'tab3', label: 'Users', icon: <Person />, badge: 'New' },
+      { id: 'tab4', label: 'Settings', icon: <Settings /> },
+      { id: 'tab5', label: 'Notifications', icon: <Notifications />, badge: 99 },
+      { id: 'tab6', label: 'Security', icon: <Security /> },
+      { id: 'tab7', label: 'Billing', icon: <Payment />, badge: 1 },
+      { id: 'tab8', label: 'Support', badge: 'Help' }
+    ]}
+    variant="scrollable"
+    maxVisibleTabs={5}
+    showContent={false}
+  />
+</Box>
+
+## Steps Component
+
+### Horizontal Stepper
+
+<Steps
+  steps={[
+    {
+      id: 'account',
+      label: 'Create Account',
+      description: 'Set up your basic information',
+      status: 'completed',
+      content: (
+        <Alert severity="success">
+          Account created successfully! Your profile has been set up with basic information.
+        </Alert>
+      )
+    },
+    {
+      id: 'profile',
+      label: 'Complete Profile',
+      description: 'Add additional details',
+      status: 'completed',
+      content: (
+        <Alert severity="info">
+          Profile completion helps us provide better recommendations and services.
+        </Alert>
+      )
+    },
+    {
+      id: 'verification',
+      label: 'Email Verification',
+      description: 'Verify your email address',
+      status: 'active',
+      content: (
+        <Box>
+          <Typography variant="body1" gutterBottom>
+            Please check your email and click the verification link we sent you.
+          </Typography>
+          <Button variant="contained" sx={{ mt: 2 }}>
+            Resend Verification Email
+          </Button>
+        </Box>
+      )
+    },
+    {
+      id: 'setup',
+      label: 'Initial Setup',
+      description: 'Configure your preferences',
+      status: 'pending',
+      content: (
+        <Typography variant="body1">
+          Once your email is verified, you can proceed with the initial setup.
+        </Typography>
+      )
+    }
+  ]}
+  activeStep={2}
+  orientation="horizontal"
+  showContent
+/>
+
+### Vertical Stepper with Status Icons
+
+<Box sx={{ mb: 4 }}>
+  <Steps
+    steps={[
+      {
+        id: 'order',
+        label: 'Order Placed',
+        description: 'Your order has been received',
+        status: 'completed',
+        icon: <CheckCircle />
+      },
+      {
+        id: 'processing',
+        label: 'Processing',
+        description: 'We are preparing your order',
+        status: 'completed',
+        icon: <Schedule />
+      },
+      {
+        id: 'shipping',
+        label: 'Shipping',
+        description: 'Your order is on the way',
+        status: 'active',
+        icon: <Schedule />
+      },
+      {
+        id: 'delivery',
+        label: 'Delivery',
+        description: 'Estimated delivery time',
+        status: 'pending'
+      }
+    ]}
+    activeStep={2}
+    orientation="vertical"
+    variant="default"
+  />
+</Box>
+
+### Error State Stepper
+
+<Steps
+  steps={[
+    {
+      id: 'upload',
+      label: 'Upload Files',
+      description: 'Select and upload your documents',
+      status: 'completed'
+    },
+    {
+      id: 'validate',
+      label: 'Validation',
+      description: 'Checking file formats and content',
+      status: 'error',
+      icon: <Error />
+    },
+    {
+      id: 'process',
+      label: 'Processing',
+      description: 'Files will be processed after validation',
+      status: 'pending',
+      disabled: true
+    }
+  ]}
+  activeStep={1}
+  nonLinear
+/>
+
+### Dots Variant Stepper
+
+<Box sx={{ mb: 4 }}>
+  <Steps
+    steps={[
+      { id: 'step1', label: 'Personal Info', status: 'completed' },
+      { id: 'step2', label: 'Address', status: 'completed' },
+      { id: 'step3', label: 'Payment', status: 'active' },
+      { id: 'step4', label: 'Review', status: 'pending' },
+      { id: 'step5', label: 'Complete', status: 'pending' }
+    ]}
+    activeStep={2}
+    variant="dots"
+    orientation="horizontal"
+  />
+</Box>
+
+## Navigation Features
+
+### Breadcrumbs
+- **Multiple Variants**: Default, contained, and outlined styles
+- **Icon Support**: Add icons to breadcrumb items
+- **Responsive**: Automatically truncates on smaller screens
+- **Customizable**: Control separators, max items, and home link
+- **Accessibility**: Proper ARIA labels and keyboard navigation
+
+### Tabs
+- **Scrollable**: Automatically scrolls when tabs exceed container width
+- **Badges**: Show notifications or counts on tabs
+- **Icons**: Add visual context with icons
+- **Overflow Menu**: Handles many tabs with dropdown menu
+- **Closable**: Optional close buttons for dynamic tabs
+
+### Steps
+- **Multiple Orientations**: Horizontal and vertical layouts
+- **Status Indicators**: Show completion, error, and active states
+- **Custom Icons**: Use custom icons for each step
+- **Non-linear Navigation**: Allow jumping between completed steps
+- **Content Integration**: Display step content inline
+
+## Best Practices
+
+1. **Clear Hierarchy**: Use breadcrumbs to show page hierarchy
+2. **Logical Grouping**: Group related content in tabs
+3. **Progress Indication**: Use steps to show multi-step processes
+4. **Consistent Styling**: Maintain visual consistency across navigation elements
+5. **Mobile Optimization**: Ensure navigation works well on mobile devices
+
+All navigation components are fully accessible and integrate seamlessly with the Material-UI theme system.

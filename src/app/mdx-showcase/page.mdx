@@ -1,0 +1,180 @@
+import { Grid, Box, Typography, Button, Chip, Alert, AlertTitle } from '@mui/material';
+import { InteractiveAreaChart, RealTimeChart } from '../components/charts';
+import { AdvancedSearch, FilterPanel } from '../components/search';
+import { LoadingSpinner, ShimmerLoading } from '../components/ui';
+import { KeyMetrics } from '../components/KeyMetrics';
+
+# MDX + React Integration Showcase
+
+This page demonstrates the powerful integration between **MDX** and **React components**, showcasing how content authors can seamlessly blend markdown with interactive dashboard components.
+
+## Enhanced Typography
+
+The typography system automatically applies Material-UI styling to all markdown elements, providing consistent design and excellent readability across all content.
+
+### Code Examples
+
+Here's how you can embed interactive components directly in your markdown:
+
+```jsx
+import { InteractiveAreaChart } from '../components/charts';
+
+<InteractiveAreaChart 
+  title="Revenue Analytics" 
+  height={300} 
+/>
+```
+
+And here's the actual component in action:
+
+<InteractiveAreaChart 
+  title="Revenue Analytics" 
+  height={300} 
+/>
+
+## Interactive Components Gallery
+
+### Real-Time Data Visualization
+
+<Grid container spacing={3} sx={{ my: 3 }}>
+  <Grid item xs={12} md={6}>
+    <RealTimeChart 
+      title="Live Metrics Demo"
+      height={250}
+      updateInterval={2000}
+    />
+  </Grid>
+  <Grid item xs={12} md={6}>
+    <KeyMetrics />
+  </Grid>
+</Grid>
+
+### Advanced Search Integration
+
+You can embed search components directly in your content:
+
+<Box sx={{ my: 3 }}>
+  <AdvancedSearch 
+    placeholder="Search dashboard content..."
+    suggestions={[
+      { id: '1', text: 'Revenue Analytics', category: 'Charts', type: 'suggestion' },
+      { id: '2', text: 'User Metrics', category: 'Data', type: 'suggestion' },
+      { id: '3', text: 'Performance Dashboard', category: 'Analytics', type: 'suggestion' }
+    ]}
+    recentSearches={['dashboard', 'analytics', 'charts']}
+    popularSearches={['revenue', 'users', 'conversion']}
+  />
+</Box>
+
+## Content Features
+
+### Alerts and Callouts
+
+> This is a blockquote that gets automatically styled as an info alert, perfect for highlighting important information or tips.
+
+<Alert severity="success" sx={{ my: 2 }}>
+  <AlertTitle>Success!</AlertTitle>
+  You can also use Material-UI components directly for more specific styling needs.
+</Alert>
+
+### Lists and Tables
+
+Here's what this enhanced MDX system provides:
+
+- **Seamless Integration**: Mix markdown and React components naturally
+- **Consistent Styling**: Automatic Material-UI theming for all elements
+- **Error Boundaries**: Automatic error handling for embedded components
+- **Responsive Design**: All components work perfectly on mobile devices
+- **Performance Optimized**: Efficient rendering and data management
+
+| Feature | Description | Status |
+|---------|-------------|--------|
+| Interactive Charts | Real-time data visualization | ✅ Complete |
+| Advanced Search | Multi-faceted filtering | ✅ Complete |
+| Layout Management | Drag-and-drop widgets | ✅ Complete |
+| Error Handling | Graceful error boundaries | ✅ Complete |
+| Responsive Design | Mobile-first approach | ✅ Complete |
+
+### Loading States
+
+You can even embed loading components for better UX:
+
+<Grid container spacing={2} sx={{ my: 2 }}>
+  <Grid item xs={12} md={4}>
+    <LoadingSpinner message="Loading data..." />
+  </Grid>
+  <Grid item xs={12} md={4}>
+    <ShimmerLoading height={60} />
+  </Grid>
+  <Grid item xs={12} md={4}>
+    <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+      <Chip label="Interactive" color="primary" />
+      <Chip label="Responsive" color="secondary" />
+      <Chip label="Modern" color="success" />
+    </Box>
+  </Grid>
+</Grid>
+
+## Code Syntax Highlighting
+
+```typescript
+// TypeScript example with automatic syntax highlighting
+interface DashboardProps {
+  title: string;
+  data: MetricData[];
+  onRefresh?: () => void;
+}
+
+const Dashboard: React.FC<DashboardProps> = ({ title, data, onRefresh }) => {
+  return (
+    <Card>
+      <CardHeader title={title} />
+      <CardContent>
+        {data.map(metric => (
+          <MetricCard key={metric.id} {...metric} />
+        ))}
+      </CardContent>
+    </Card>
+  );
+};
+```
+
+## Advanced Features
+
+### Filter Integration
+
+<FilterPanel
+  filterGroups={[
+    {
+      id: 'category',
+      label: 'Category',
+      type: 'checkbox',
+      expanded: true,
+      options: [
+        { id: 'charts', label: 'Charts', count: 12 },
+        { id: 'data', label: 'Data Tables', count: 8 },
+        { id: 'metrics', label: 'Metrics', count: 15 }
+      ]
+    },
+    {
+      id: 'date-range',
+      label: 'Date Range',
+      type: 'date',
+      expanded: false
+    }
+  ]}
+/>
+
+## Best Practices
+
+When authoring content with this enhanced MDX system:
+
+1. **Component Placement**: Place interactive components in logical sections
+2. **Error Handling**: All components are automatically wrapped with error boundaries
+3. **Performance**: Components are optimized for real-time updates
+4. **Accessibility**: All components follow WCAG guidelines
+5. **Mobile-First**: Responsive design is built-in
+
+---
+
+This showcase demonstrates how **MDX** can be used to create rich, interactive documentation and dashboard content that combines the simplicity of markdown with the power of React components. Perfect for creating dynamic reports, interactive tutorials, and comprehensive analytics dashboards!

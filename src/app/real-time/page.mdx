@@ -1,0 +1,163 @@
+import { Grid, Box, Typography, Card, CardContent, Chip } from '@mui/material';
+import { RealTimeChart } from '../components/charts';
+import { ErrorBoundary, LoadingWithRetry } from '../components/ui';
+
+# Real-Time Monitoring
+
+Monitor your system performance and business metrics in real-time with live data updates and interactive controls.
+
+## Live Metrics Dashboard
+
+<Grid container spacing={3} sx={{ mb: 4 }}>
+  <Grid item xs={12} md={4}>
+    <ErrorBoundary level="widget">
+      <RealTimeChart 
+        title="Server Response Time"
+        height={250}
+        updateInterval={1500}
+        maxDataPoints={30}
+      />
+    </ErrorBoundary>
+  </Grid>
+  <Grid item xs={12} md={4}>
+    <ErrorBoundary level="widget">
+      <RealTimeChart 
+        title="Active Users"
+        height={250}
+        updateInterval={2000}
+        maxDataPoints={25}
+      />
+    </ErrorBoundary>
+  </Grid>
+  <Grid item xs={12} md={4}>
+    <ErrorBoundary level="widget">
+      <RealTimeChart 
+        title="Revenue Stream"
+        height={250}
+        updateInterval={3000}
+        maxDataPoints={20}
+      />
+    </ErrorBoundary>
+  </Grid>
+</Grid>
+
+## System Performance
+
+<Grid container spacing={3} sx={{ mb: 4 }}>
+  <Grid item xs={12} lg={8}>
+    <ErrorBoundary level="widget">
+      <RealTimeChart 
+        title="System Performance Monitor"
+        height={400}
+        updateInterval={1000}
+        maxDataPoints={50}
+      />
+    </ErrorBoundary>
+  </Grid>
+  <Grid item xs={12} lg={4}>
+    <Card>
+      <CardContent>
+        <Typography variant="h6" gutterBottom>
+          System Status
+        </Typography>
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <Typography variant="body2">API Status</Typography>
+            <Chip label="Operational" color="success" size="small" />
+          </Box>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <Typography variant="body2">Database</Typography>
+            <Chip label="Healthy" color="success" size="small" />
+          </Box>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <Typography variant="body2">Cache</Typography>
+            <Chip label="Warning" color="warning" size="small" />
+          </Box>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <Typography variant="body2">CDN</Typography>
+            <Chip label="Operational" color="success" size="small" />
+          </Box>
+        </Box>
+        
+        <Typography variant="subtitle2" sx={{ mt: 3, mb: 1 }}>
+          Recent Events
+        </Typography>
+        <Box sx={{ fontSize: '0.8rem', color: 'text.secondary' }}>
+          <Typography variant="caption" display="block">
+            12:34 PM - Cache hit ratio improved to 94%
+          </Typography>
+          <Typography variant="caption" display="block">
+            12:31 PM - New deployment completed successfully
+          </Typography>
+          <Typography variant="caption" display="block">
+            12:28 PM - Auto-scaling triggered (+2 instances)
+          </Typography>
+        </Box>
+      </CardContent>
+    </Card>
+  </Grid>
+</Grid>
+
+## Business Metrics
+
+<Grid container spacing={3}>
+  <Grid item xs={12} md={6}>
+    <ErrorBoundary level="widget">
+      <RealTimeChart 
+        title="Sales Conversion Rate"
+        height={300}
+        updateInterval={5000}
+        maxDataPoints={15}
+      />
+    </ErrorBoundary>
+  </Grid>
+  <Grid item xs={12} md={6}>
+    <ErrorBoundary level="widget">
+      <RealTimeChart 
+        title="Customer Satisfaction"
+        height={300}
+        updateInterval={4000}
+        maxDataPoints={18}
+      />
+    </ErrorBoundary>
+  </Grid>
+</Grid>
+
+## Real-Time Features
+
+<Box sx={{ mt: 4, p: 3, backgroundColor: 'background.paper', borderRadius: 2 }}>
+  <Typography variant="h6" gutterBottom>
+    🚀 Real-Time Capabilities
+  </Typography>
+  <Grid container spacing={2}>
+    <Grid item xs={12} md={6}>
+      <Typography variant="body2" component="div">
+        <strong>Live Data Streaming:</strong><br/>
+        • WebSocket-like data simulation<br/>
+        • Configurable update intervals<br/>
+        • Automatic reconnection handling<br/>
+        • Performance optimized updates
+      </Typography>
+    </Grid>
+    <Grid item xs={12} md={6}>
+      <Typography variant="body2" component="div">
+        <strong>Interactive Controls:</strong><br/>
+        • Play/pause data streams<br/>
+        • Adjustable time windows<br/>
+        • Real-time trend indicators<br/>
+        • Connection status monitoring
+      </Typography>
+    </Grid>
+  </Grid>
+</Box>
+
+<Box sx={{ mt: 3, p: 3, backgroundColor: 'info.main', color: 'info.contrastText', borderRadius: 2 }}>
+  <Typography variant="h6" gutterBottom>
+    📊 Monitoring Best Practices
+  </Typography>
+  <Typography variant="body2">
+    This real-time dashboard demonstrates enterprise-grade monitoring capabilities with:
+    automatic anomaly detection, configurable alerting thresholds, historical data retention,
+    and seamless integration with existing analytics workflows.
+  </Typography>
+</Box>
